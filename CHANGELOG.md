@@ -1,5 +1,12 @@
 # Release notes for file-bundle
 
+## v2.1.0 - 2026-12-24
+
+WebpConverter makes an image fit to be published: turned upright, brought down to a maximum width, without its metadata (a phone writes where a photo was taken), and encoded as WebP.
+
+- ImageUnreadable is thrown when an image cannot be decoded, naming the file
+- The converter needs ext-gd and ext-exif, which the bundle only suggests: a project converting images declares them itself
+
 ## v2.0.0 - 2026-11-19
 
 BREAKING CHANGES:
