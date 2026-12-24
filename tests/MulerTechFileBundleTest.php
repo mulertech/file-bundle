@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MulerTech\FileBundle\Tests;
 
 use MulerTech\FileBundle\Entity\ConcreteFile;
+use MulerTech\FileBundle\Image\WebpConverter;
 use MulerTech\FileBundle\MulerTechFileBundle;
 use MulerTech\FileBundle\Service\FileManager;
 use MulerTech\FileBundle\Service\FileManagerInterface;
@@ -38,6 +39,7 @@ final class MulerTechFileBundleTest extends TestCase
 
         self::assertTrue($containerBuilder->has('mulertech_file.file_manager'));
         self::assertTrue($containerBuilder->has('mulertech_file.directory_strategy'));
+        self::assertTrue($containerBuilder->hasAlias(WebpConverter::class));
         self::assertTrue($containerBuilder->hasAlias(FileManagerInterface::class));
         self::assertTrue($containerBuilder->hasAlias(FileManager::class));
         self::assertTrue($containerBuilder->hasAlias(DirectoryStrategyInterface::class));

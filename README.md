@@ -15,6 +15,7 @@ Symfony bundle for file upload management with metadata tracking, configurable v
 - PHP 8.4+
 - Symfony 6.4+, 7.0+ or 8.0+
 - Doctrine ORM 2.19+ or 3.0+
+- The GD and exif extensions, only to convert images (see [Convert an image to WebP](#6-convert-an-image-to-webp))
 
 ## Installation
 
@@ -170,7 +171,32 @@ The unique part and the extension follow the prefix. The directory is made of se
 
 The uploader is not stored on the file: it only feeds the directory strategy and the upload log. Deleting a user deletes none of their files, unless the site's own file entity links the two with a cascade.
 
-### 6. Twig functions
+### 6. Convert an image to WebP
+
+`WebpConverter` makes an image fit to be published. A photo straight from a phone weighs several megabytes, is often recorded on its side, and carries in its metadata the place it was taken:
+
+```php
+use MulerTech\FileBundle\Exception\ImageUnreadable;
+use MulerTech\FileBundle\Image\WebpConverter;
+
+try {
+    $webp = $converter->convert($uploadedFile, maxWidth: 1600);
+} catch (ImageUnreadable $unreadable) {
+    // the file is not a readable image: ask the sender for another one
+}
+
+try {
+    $file = $fileManager->upload($webp, $user, isPublic: true);
+} finally {
+    @unlink($webp->getPathname());
+}
+```
+
+The result is upright, no wider than `maxWidth` (never enlarged; leave it out to keep the size), without metadata, transparency kept, and named after the original with a `.webp` extension. Convert neither an animated GIF, which would keep its first frame only, nor an SVG, which GD cannot read.
+
+The converter needs the `gd` and `exif` extensions. The bundle only suggests them, since storing files takes neither: a project that converts images declares `ext-gd` and `ext-exif` in its own `composer.json`, so that a missing one stops the installation rather than the first upload.
+
+### 7. Twig functions
 
 ```twig
 {% if file_exists_on_disk(file) %}

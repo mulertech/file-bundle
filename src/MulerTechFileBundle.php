@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MulerTech\FileBundle;
 
+use MulerTech\FileBundle\Image\WebpConverter;
 use MulerTech\FileBundle\Service\FileManager;
 use MulerTech\FileBundle\Service\FileManagerInterface;
 use MulerTech\FileBundle\Storage\DefaultDirectoryStrategy;
@@ -105,6 +106,12 @@ final class MulerTechFileBundle extends AbstractBundle
             ->alias(DirectoryStrategyInterface::class, null === $directoryStrategyId
                 ? 'mulertech_file.directory_strategy'
                 : $directoryStrategyId);
+
+        $container->services()
+            ->set('mulertech_file.webp_converter', WebpConverter::class);
+
+        $container->services()
+            ->alias(WebpConverter::class, 'mulertech_file.webp_converter');
 
         if (class_exists(AbstractExtension::class)) {
             $container->services()
